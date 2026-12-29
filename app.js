@@ -68,7 +68,7 @@ const allLinks=()=>roles().flatMap(r=>linksOf(r.id));
 function drawHome(){
   const ls=allLinks(),done=ls.filter(l=>l.status===2),must=ls.filter(l=>l.need==='must'),mDone=must.filter(l=>l.status===2).length,rs=roles();
   const nextR=rs.filter(r=>r.date&&days(r.date)>=0).sort(by(r=>r.date))[0],n=nextR&&days(nextR.date);
-  $('hT').textContent=nextR?`${nextR.name} ${n?`in ${pl(n,'day')}`:'is today'}`:'Your interview prep';
+  $('hT').textContent=nextR?`${nextR.name} interview ${n?`in ${pl(n,'day')}`:'is today'}`:'Your interview prep';
   $('hS').textContent=nextR?`${linksOf(nextR.id).filter(l=>l.need==='must'&&l.status!==2).length} must-have topics left before this interview.`:'Add an interview date to a role to see the countdown here.';
   $('tiles').innerHTML=[['Done',done.length,'d','--teal','done'],['Learning',ls.filter(l=>l.status===1).length,'l','--blue','learning'],['To revise',flagged().length+all('comments').filter(c=>!c.done).length,'f','--amber','inbox'],['Documents',S.docs.size,'p','--coral','library']].map(([t,v,i,c,h])=>`<a class="card tile" id="tile-${h}" href="#${h}" style="--c:var(${c})"><div>${t}<strong>${v}</strong></div><span>${ic(i)}</span></a>`).join('');
   drawMap();
