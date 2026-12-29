@@ -6,7 +6,11 @@ Turn a job description into a study checklist, keep every document next to the t
 
 ## Demo
 
-VIDEO GOES HERE
+
+
+https://github.com/user-attachments/assets/16690a6f-c9c0-4300-be07-d43fab3146b8
+
+
 
 The data in the video and screenshots is demo data. None of it is real.
 
